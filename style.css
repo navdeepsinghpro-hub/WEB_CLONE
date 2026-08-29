@@ -31,6 +31,7 @@ body {
 }
 
 #main {
+    background-color: black;
     width: 100%;
 }
 
@@ -144,6 +145,7 @@ body {
     background-color: black;
 }
 .elem {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -164,16 +166,23 @@ body {
 }
 
 .elem img {
-    display: none;
-    height: 35%;
-    z-index: 999;
+    display: block;
+    height: 220px;
+    width: 300px;
+    object-fit: cover;
     position: absolute;
+    right: 15%;
+    top: 50%;
+    transform: translateY(-50%) scale(0.95);
+    opacity: 0;
+    z-index: 999;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
 }
 
 #about {
     display: flex;
     align-items: center;
-    /* justify-content: space-between ; */
     gap: 50px;
     padding: 10vw 10vw;
     padding-left: 40vw;

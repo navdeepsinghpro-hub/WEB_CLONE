@@ -28,13 +28,69 @@ function firstPageAnim(){
     })
 }
 
+function circleChaptaKaro(){
+    var xscale = 1;
+    var yscale = 1;
 
+    var xprev = 0;
+    var yprev = 0;
 
-function circleMouseFollower(){
     window.addEventListener("mousemove", function(dets){
-        document.querySelector("#minicircle").style.transform = `translate(${dets.clientX}px, ${dets.clientY}px)`
-    })
+        var xdiff = dets.clientX - xprev;
+        var ydiff = dets.clientY - yprev;
+
+        xprev = dets.clientX;
+        yprev = dets.clientY;
+
+        xscale = gsap.utils.clamp(.8, 1.2, xdiff);
+        yscale =  gsap.utils.clamp(.8, 1.2, ydiff);
+
+        circleMouseFollower(xscale, yscale)
+    });
 }
 
+function circleMouseFollower(xscale, yscale){
+    window.addEventListener("mousemove", function(dets){
+        document.querySelector("#minicircle").style.transform = `translate(${dets.clientX}px, ${dets.clientY}px) scale(${xscale}, ${yscale})`
+    });
+}
+
+circleChaptaKaro();
 circleMouseFollower();
 firstPageAnim();
+
+
+document.querySelectorAll(".elem").forEach(function (elem) {
+    const img = elem.querySelector("img");
+
+    elem.addEventListener("mouseenter", function () {
+        gsap.to(img, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.2,
+            ease: "power2.out"
+        });
+    });
+
+    elem.addEventListener("mouseleave", function () {
+        gsap.to(img, {
+            opacity: 0,
+            scale: 0.95,
+            duration: 0.2,
+            ease: "power2.out"
+        });
+    });
+
+    elem.addEventListener("mousemove", function (dets) {
+        const rect = elem.getBoundingClientRect();
+        const x = dets.clientX - rect.left;
+        const y = dets.clientY - rect.top;
+
+        gsap.to(img, {
+            x: x - rect.width / 2,
+            y: y - rect.height / 2,
+            duration: 0.15,
+            ease: "power2.out"
+        });
+    });
+});
